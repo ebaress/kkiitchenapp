@@ -1,4 +1,5 @@
 import type { MealEntry, Product, Recipe, Settings, ShoppingList } from '../types';
+import { emptySettings } from './defaults';
 import type { AppData, KitchenRepository } from './repository';
 import { buildSeedData, emptyData } from './seed';
 
@@ -54,6 +55,8 @@ export class IndexedDbRepository implements KitchenRepository {
     return req((await this.db()).transaction(store).objectStore(store).getAll()) as Promise<T[]>;
   }
 
+  replace = (data: AppData) => this.replaceAll(data);
+
   private async replaceAll(data: AppData): Promise<void> {
     const tx = (await this.db()).transaction([...STORES, 'meta'], 'readwrite');
     for (const s of STORES) tx.objectStore(s).clear();
@@ -80,7 +83,7 @@ export class IndexedDbRepository implements KitchenRepository {
       recipes: await this.all<Recipe>('recipes'),
       shoppingLists: await this.all<ShoppingList>('shoppingLists'),
       mealPlan: await this.all<MealEntry>('mealPlan'),
-      settings: { ...buildSeedData().settings, ...(stored as Settings | undefined) },
+      settings: { ...emptySettings, ...(stored as Settings | undefined) },
     };
   }
 

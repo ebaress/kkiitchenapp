@@ -2,6 +2,7 @@ import { BookOpen, CalendarDays, ChefHat, Home, MoreHorizontal, Package, Setting
 import { useState, type ReactNode } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
+import { SaveBar } from './SaveBar';
 import { Sheet } from './ui';
 
 const NAV = [
@@ -46,6 +47,7 @@ export function Layout(): ReactNode {
             <button className="font-medium underline" onClick={dismissError}>Cerrar</button>
           </div>
         )}
+        <SaveBar />
         <Outlet />
       </main>
 

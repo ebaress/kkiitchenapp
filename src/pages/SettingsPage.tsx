@@ -1,11 +1,19 @@
-import { Download } from 'lucide-react';
+import { CloudDownload, CloudUpload, Download } from 'lucide-react';
+import { useState } from 'react';
 import { Button, Card, Field, Input, PageHeader } from '../components/ui';
+import { loadConfig, saveConfig } from '../services/githubSync';
 import { usePwaInstall } from '../hooks/usePwaInstall';
 import { useAppStore } from '../store/useAppStore';
 
 export function SettingsPage() {
   const s = useAppStore();
   const install = usePwaInstall();
+  const [gh, setGh] = useState(loadConfig);
+  const setGhField = (k: keyof typeof gh) => (e: { target: { value: string } }) => {
+    const next = { ...gh, [k]: e.target.value.trim() };
+    setGh(next);
+    saveConfig(next);
+  };
 
   const exportData = () => {
     const { products, recipes, shoppingLists, mealPlan, settings } = s;
@@ -31,6 +39,28 @@ export function SettingsPage() {
             <input type="checkbox" className="h-5 w-5 accent-emerald-600" checked={s.settings.autoUpdateStockOnPurchase} onChange={(e) => s.updateSettings({ autoUpdateStockOnPurchase: e.target.checked })} />
             Sumar al stock al marcar un producto como comprado
           </label>
+        </Card>
+
+        <Card className="flex flex-col gap-3 p-4">
+          <h2 className="font-semibold">Guardar en el repositorio (GitHub)</h2>
+          <p className="text-sm text-slate-500">
+            «Guardar» escribe tus datos como tablas JSON en <code>public/db/</code> del repositorio (un commit) y la web se vuelve a desplegar sola.
+            Usa un token <strong>fine-grained</strong> limitado a este repo con permiso <em>Contents: Read and write</em>. Se guarda solo en este dispositivo.
+            Ojo: si el repositorio es público, los datos también lo son.
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Usuario">{(a) => <Input {...a} value={gh.owner} onChange={setGhField('owner')} />}</Field>
+            <Field label="Repositorio">{(a) => <Input {...a} value={gh.repo} onChange={setGhField('repo')} />}</Field>
+            <Field label="Rama">{(a) => <Input {...a} value={gh.branch} onChange={setGhField('branch')} />}</Field>
+            <Field label="Token">{(a) => <Input {...a} type="password" autoComplete="off" value={gh.token} onChange={setGhField('token')} placeholder="github_pat_…" />}</Field>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button disabled={!gh.token || s.sync.state === 'working'} onClick={() => void s.saveToRepository()}><CloudUpload size={16} /> Guardar en el repositorio</Button>
+            <Button variant="secondary" disabled={s.sync.state === 'working'} onClick={() => window.confirm('Se sustituirán los datos de este dispositivo por los del repositorio. ¿Continuar?') && void s.loadFromRepository()}>
+              <CloudDownload size={16} /> Cargar desde el repositorio
+            </Button>
+          </div>
+          {s.sync.message && <p role="status" className={`text-sm ${s.sync.state === 'error' ? 'text-red-600' : 'text-emerald-700'}`}>{s.sync.message}</p>}
         </Card>
 
         <Card className="flex flex-col gap-3 p-4">

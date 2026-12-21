@@ -1,30 +1,17 @@
-import inventory from '../data/initial-inventory.json';
-import recipes from '../data/initial-recipes.json';
-import settings from '../data/initial-settings.json';
-import type { Product, Recipe, Settings } from '../types';
-import { addDays, today } from '../utils/date';
+import { emptySettings } from './defaults';
 import type { AppData } from './repository';
+import { fromTables, TABLE_NAMES, type Tables } from './relational';
 
-type SeedProduct = Omit<Product, 'expiryDate'> & { expiresInDays?: number };
+/** Tablas incluidas en el build (public/db/*.json): datos iniciales de demostración. */
+const files = import.meta.glob('../../public/db/*.json', { eager: true, import: 'default' }) as Record<string, unknown[]>;
 
-/** Datos iniciales (JSON de solo lectura). Las caducidades son relativas a hoy. */
-export function buildSeedData(): AppData {
-  const now = today();
-  const products = (inventory as SeedProduct[]).map(({ expiresInDays, ...p }): Product => ({
-    ...p,
-    expiryDate: expiresInDays === undefined ? undefined : addDays(now, expiresInDays),
-  }));
-  return {
-    products,
-    recipes: structuredClone(recipes) as Recipe[],
-    shoppingLists: [],
-    mealPlan: [],
-    settings: { ...(settings as Settings) },
-  };
+export function bundledTables(): Tables {
+  return Object.fromEntries(
+    TABLE_NAMES.map((n) => [n, files[`../../public/db/${n}.json`] ?? []]),
+  ) as unknown as Tables;
 }
 
-export const emptyData = (): AppData => ({
-  ...buildSeedData(),
-  products: [],
-  recipes: [],
-});
+/** Datos iniciales (JSON de solo lectura). */
+export const buildSeedData = (): AppData => fromTables(structuredClone(bundledTables()), emptySettings);
+
+export const emptyData = (): AppData => ({ products: [], recipes: [], shoppingLists: [], mealPlan: [], settings: { ...emptySettings } });

@@ -1,0 +1,677 @@
+[
+  {
+    "id": "arroz-pollo-ing-1",
+    "recipe_id": "arroz-pollo",
+    "position": 1,
+    "product_id": "arroz",
+    "name": "Arroz",
+    "quantity": 300,
+    "unit": "g"
+  },
+  {
+    "id": "arroz-pollo-ing-2",
+    "recipe_id": "arroz-pollo",
+    "position": 2,
+    "product_id": "pollo",
+    "name": "Pechuga de pollo",
+    "quantity": 400,
+    "unit": "g"
+  },
+  {
+    "id": "arroz-pollo-ing-3",
+    "recipe_id": "arroz-pollo",
+    "position": 3,
+    "product_id": "pimiento",
+    "name": "Pimiento rojo",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "arroz-pollo-ing-4",
+    "recipe_id": "arroz-pollo",
+    "position": 4,
+    "product_id": "tomate",
+    "name": "Tomate",
+    "quantity": 2,
+    "unit": "ud"
+  },
+  {
+    "id": "arroz-pollo-ing-5",
+    "recipe_id": "arroz-pollo",
+    "position": 5,
+    "product_id": "cebolla",
+    "name": "Cebolla",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "arroz-pollo-ing-6",
+    "recipe_id": "arroz-pollo",
+    "position": 6,
+    "product_id": "ajo",
+    "name": "Ajo",
+    "quantity": 2,
+    "unit": "ud"
+  },
+  {
+    "id": "arroz-pollo-ing-7",
+    "recipe_id": "arroz-pollo",
+    "position": 7,
+    "product_id": "aceite",
+    "name": "Aceite de oliva",
+    "quantity": 40,
+    "unit": "ml"
+  },
+  {
+    "id": "arroz-pollo-ing-8",
+    "recipe_id": "arroz-pollo",
+    "position": 8,
+    "product_id": "sal",
+    "name": "Sal",
+    "quantity": 5,
+    "unit": "g"
+  },
+  {
+    "id": "bizcocho-yogur-ing-1",
+    "recipe_id": "bizcocho-yogur",
+    "position": 1,
+    "product_id": "yogur",
+    "name": "Yogur natural",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "bizcocho-yogur-ing-2",
+    "recipe_id": "bizcocho-yogur",
+    "position": 2,
+    "product_id": "harina",
+    "name": "Harina de trigo",
+    "quantity": 250,
+    "unit": "g"
+  },
+  {
+    "id": "bizcocho-yogur-ing-3",
+    "recipe_id": "bizcocho-yogur",
+    "position": 3,
+    "product_id": "azucar",
+    "name": "Azúcar",
+    "quantity": 150,
+    "unit": "g"
+  },
+  {
+    "id": "bizcocho-yogur-ing-4",
+    "recipe_id": "bizcocho-yogur",
+    "position": 4,
+    "product_id": "huevos",
+    "name": "Huevos",
+    "quantity": 3,
+    "unit": "ud"
+  },
+  {
+    "id": "bizcocho-yogur-ing-5",
+    "recipe_id": "bizcocho-yogur",
+    "position": 5,
+    "product_id": "aceite",
+    "name": "Aceite de oliva",
+    "quantity": 100,
+    "unit": "ml"
+  },
+  {
+    "id": "crema-zanahoria-ing-1",
+    "recipe_id": "crema-zanahoria",
+    "position": 1,
+    "product_id": "zanahoria",
+    "name": "Zanahoria",
+    "quantity": 500,
+    "unit": "g"
+  },
+  {
+    "id": "crema-zanahoria-ing-2",
+    "recipe_id": "crema-zanahoria",
+    "position": 2,
+    "product_id": "patatas",
+    "name": "Patatas",
+    "quantity": 200,
+    "unit": "g"
+  },
+  {
+    "id": "crema-zanahoria-ing-3",
+    "recipe_id": "crema-zanahoria",
+    "position": 3,
+    "product_id": "cebolla",
+    "name": "Cebolla",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "crema-zanahoria-ing-4",
+    "recipe_id": "crema-zanahoria",
+    "position": 4,
+    "product_id": "aceite",
+    "name": "Aceite de oliva",
+    "quantity": 20,
+    "unit": "ml"
+  },
+  {
+    "id": "crema-zanahoria-ing-5",
+    "recipe_id": "crema-zanahoria",
+    "position": 5,
+    "product_id": "sal",
+    "name": "Sal",
+    "quantity": 4,
+    "unit": "g"
+  },
+  {
+    "id": "ensalada-atun-ing-1",
+    "recipe_id": "ensalada-atun",
+    "position": 1,
+    "product_id": "lechuga",
+    "name": "Lechuga",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "ensalada-atun-ing-2",
+    "recipe_id": "ensalada-atun",
+    "position": 2,
+    "product_id": "atun",
+    "name": "Atún en lata",
+    "quantity": 2,
+    "unit": "lata"
+  },
+  {
+    "id": "ensalada-atun-ing-3",
+    "recipe_id": "ensalada-atun",
+    "position": 3,
+    "product_id": "tomate",
+    "name": "Tomate",
+    "quantity": 2,
+    "unit": "ud"
+  },
+  {
+    "id": "ensalada-atun-ing-4",
+    "recipe_id": "ensalada-atun",
+    "position": 4,
+    "product_id": "cebolla",
+    "name": "Cebolla",
+    "quantity": 0.5,
+    "unit": "ud"
+  },
+  {
+    "id": "ensalada-atun-ing-5",
+    "recipe_id": "ensalada-atun",
+    "position": 5,
+    "product_id": "aceite",
+    "name": "Aceite de oliva",
+    "quantity": 20,
+    "unit": "ml"
+  },
+  {
+    "id": "espaguetis-bolonesa-ing-1",
+    "recipe_id": "espaguetis-bolonesa",
+    "position": 1,
+    "product_id": "pasta",
+    "name": "Espaguetis",
+    "quantity": 300,
+    "unit": "g"
+  },
+  {
+    "id": "espaguetis-bolonesa-ing-2",
+    "recipe_id": "espaguetis-bolonesa",
+    "position": 2,
+    "product_id": "carne-picada",
+    "name": "Carne picada",
+    "quantity": 300,
+    "unit": "g"
+  },
+  {
+    "id": "espaguetis-bolonesa-ing-3",
+    "recipe_id": "espaguetis-bolonesa",
+    "position": 3,
+    "product_id": "tomate-triturado",
+    "name": "Tomate triturado",
+    "quantity": 1,
+    "unit": "lata"
+  },
+  {
+    "id": "espaguetis-bolonesa-ing-4",
+    "recipe_id": "espaguetis-bolonesa",
+    "position": 4,
+    "product_id": "cebolla",
+    "name": "Cebolla",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "espaguetis-bolonesa-ing-5",
+    "recipe_id": "espaguetis-bolonesa",
+    "position": 5,
+    "product_id": "ajo",
+    "name": "Ajo",
+    "quantity": 2,
+    "unit": "ud"
+  },
+  {
+    "id": "espaguetis-bolonesa-ing-6",
+    "recipe_id": "espaguetis-bolonesa",
+    "position": 6,
+    "product_id": "aceite",
+    "name": "Aceite de oliva",
+    "quantity": 30,
+    "unit": "ml"
+  },
+  {
+    "id": "espaguetis-bolonesa-ing-7",
+    "recipe_id": "espaguetis-bolonesa",
+    "position": 7,
+    "product_id": "queso",
+    "name": "Queso rallado",
+    "quantity": 30,
+    "unit": "g"
+  },
+  {
+    "id": "gachas-avena-ing-1",
+    "recipe_id": "gachas-avena",
+    "position": 1,
+    "product_id": "avena",
+    "name": "Copos de avena",
+    "quantity": 80,
+    "unit": "g"
+  },
+  {
+    "id": "gachas-avena-ing-2",
+    "recipe_id": "gachas-avena",
+    "position": 2,
+    "product_id": "leche",
+    "name": "Leche entera",
+    "quantity": 400,
+    "unit": "ml"
+  },
+  {
+    "id": "gachas-avena-ing-3",
+    "recipe_id": "gachas-avena",
+    "position": 3,
+    "product_id": "platano",
+    "name": "Plátano",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "gachas-avena-ing-4",
+    "recipe_id": "gachas-avena",
+    "position": 4,
+    "product_id": "azucar",
+    "name": "Azúcar",
+    "quantity": 10,
+    "unit": "g"
+  },
+  {
+    "id": "garbanzos-espinacas-ing-1",
+    "recipe_id": "garbanzos-espinacas",
+    "position": 1,
+    "product_id": "garbanzos",
+    "name": "Garbanzos cocidos",
+    "quantity": 2,
+    "unit": "ud"
+  },
+  {
+    "id": "garbanzos-espinacas-ing-2",
+    "recipe_id": "garbanzos-espinacas",
+    "position": 2,
+    "product_id": "espinacas",
+    "name": "Espinacas congeladas",
+    "quantity": 300,
+    "unit": "g"
+  },
+  {
+    "id": "garbanzos-espinacas-ing-3",
+    "recipe_id": "garbanzos-espinacas",
+    "position": 3,
+    "product_id": "ajo",
+    "name": "Ajo",
+    "quantity": 2,
+    "unit": "ud"
+  },
+  {
+    "id": "garbanzos-espinacas-ing-4",
+    "recipe_id": "garbanzos-espinacas",
+    "position": 4,
+    "product_id": "aceite",
+    "name": "Aceite de oliva",
+    "quantity": 30,
+    "unit": "ml"
+  },
+  {
+    "id": "lentejas-estofadas-ing-1",
+    "recipe_id": "lentejas-estofadas",
+    "position": 1,
+    "product_id": "lentejas",
+    "name": "Lentejas",
+    "quantity": 0.4,
+    "unit": "kg"
+  },
+  {
+    "id": "lentejas-estofadas-ing-2",
+    "recipe_id": "lentejas-estofadas",
+    "position": 2,
+    "product_id": "zanahoria",
+    "name": "Zanahoria",
+    "quantity": 200,
+    "unit": "g"
+  },
+  {
+    "id": "lentejas-estofadas-ing-3",
+    "recipe_id": "lentejas-estofadas",
+    "position": 3,
+    "product_id": "cebolla",
+    "name": "Cebolla",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "lentejas-estofadas-ing-4",
+    "recipe_id": "lentejas-estofadas",
+    "position": 4,
+    "product_id": "ajo",
+    "name": "Ajo",
+    "quantity": 2,
+    "unit": "ud"
+  },
+  {
+    "id": "lentejas-estofadas-ing-5",
+    "recipe_id": "lentejas-estofadas",
+    "position": 5,
+    "product_id": "pimiento",
+    "name": "Pimiento rojo",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "lentejas-estofadas-ing-6",
+    "recipe_id": "lentejas-estofadas",
+    "position": 6,
+    "product_id": "aceite",
+    "name": "Aceite de oliva",
+    "quantity": 30,
+    "unit": "ml"
+  },
+  {
+    "id": "pasta-tomate-queso-ing-1",
+    "recipe_id": "pasta-tomate-queso",
+    "position": 1,
+    "product_id": "pasta",
+    "name": "Espaguetis",
+    "quantity": 250,
+    "unit": "g"
+  },
+  {
+    "id": "pasta-tomate-queso-ing-2",
+    "recipe_id": "pasta-tomate-queso",
+    "position": 2,
+    "product_id": "tomate-triturado",
+    "name": "Tomate triturado",
+    "quantity": 1,
+    "unit": "lata"
+  },
+  {
+    "id": "pasta-tomate-queso-ing-3",
+    "recipe_id": "pasta-tomate-queso",
+    "position": 3,
+    "product_id": "queso",
+    "name": "Queso rallado",
+    "quantity": 40,
+    "unit": "g"
+  },
+  {
+    "id": "pasta-tomate-queso-ing-4",
+    "recipe_id": "pasta-tomate-queso",
+    "position": 4,
+    "product_id": "ajo",
+    "name": "Ajo",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "pasta-tomate-queso-ing-5",
+    "recipe_id": "pasta-tomate-queso",
+    "position": 5,
+    "product_id": "aceite",
+    "name": "Aceite de oliva",
+    "quantity": 20,
+    "unit": "ml"
+  },
+  {
+    "id": "pollo-champinones-ing-1",
+    "recipe_id": "pollo-champinones",
+    "position": 1,
+    "product_id": "pollo",
+    "name": "Pechuga de pollo",
+    "quantity": 400,
+    "unit": "g"
+  },
+  {
+    "id": "pollo-champinones-ing-2",
+    "recipe_id": "pollo-champinones",
+    "position": 2,
+    "product_id": "champinones",
+    "name": "Champiñones",
+    "quantity": 250,
+    "unit": "g"
+  },
+  {
+    "id": "pollo-champinones-ing-3",
+    "recipe_id": "pollo-champinones",
+    "position": 3,
+    "product_id": "ajo",
+    "name": "Ajo",
+    "quantity": 3,
+    "unit": "ud"
+  },
+  {
+    "id": "pollo-champinones-ing-4",
+    "recipe_id": "pollo-champinones",
+    "position": 4,
+    "product_id": "aceite",
+    "name": "Aceite de oliva",
+    "quantity": 30,
+    "unit": "ml"
+  },
+  {
+    "id": "pollo-champinones-ing-5",
+    "recipe_id": "pollo-champinones",
+    "position": 5,
+    "product_id": "sal",
+    "name": "Sal",
+    "quantity": 3,
+    "unit": "g"
+  },
+  {
+    "id": "salmon-horno-ing-1",
+    "recipe_id": "salmon-horno",
+    "position": 1,
+    "product_id": "salmon",
+    "name": "Salmón",
+    "quantity": 300,
+    "unit": "g"
+  },
+  {
+    "id": "salmon-horno-ing-2",
+    "recipe_id": "salmon-horno",
+    "position": 2,
+    "product_id": "patatas",
+    "name": "Patatas",
+    "quantity": 400,
+    "unit": "g"
+  },
+  {
+    "id": "salmon-horno-ing-3",
+    "recipe_id": "salmon-horno",
+    "position": 3,
+    "product_id": "ajo",
+    "name": "Ajo",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "salmon-horno-ing-4",
+    "recipe_id": "salmon-horno",
+    "position": 4,
+    "product_id": "aceite",
+    "name": "Aceite de oliva",
+    "quantity": 30,
+    "unit": "ml"
+  },
+  {
+    "id": "salmon-horno-ing-5",
+    "recipe_id": "salmon-horno",
+    "position": 5,
+    "product_id": "sal",
+    "name": "Sal",
+    "quantity": 3,
+    "unit": "g"
+  },
+  {
+    "id": "tortilla-patatas-ing-1",
+    "recipe_id": "tortilla-patatas",
+    "position": 1,
+    "product_id": "huevos",
+    "name": "Huevos",
+    "quantity": 4,
+    "unit": "ud"
+  },
+  {
+    "id": "tortilla-patatas-ing-2",
+    "recipe_id": "tortilla-patatas",
+    "position": 2,
+    "product_id": "patatas",
+    "name": "Patatas",
+    "quantity": 500,
+    "unit": "g"
+  },
+  {
+    "id": "tortilla-patatas-ing-3",
+    "recipe_id": "tortilla-patatas",
+    "position": 3,
+    "product_id": "cebolla",
+    "name": "Cebolla",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "tortilla-patatas-ing-4",
+    "recipe_id": "tortilla-patatas",
+    "position": 4,
+    "product_id": "aceite",
+    "name": "Aceite de oliva",
+    "quantity": 100,
+    "unit": "ml"
+  },
+  {
+    "id": "tortitas-ing-1",
+    "recipe_id": "tortitas",
+    "position": 1,
+    "product_id": "harina",
+    "name": "Harina de trigo",
+    "quantity": 0.2,
+    "unit": "kg"
+  },
+  {
+    "id": "tortitas-ing-2",
+    "recipe_id": "tortitas",
+    "position": 2,
+    "product_id": "huevos",
+    "name": "Huevos",
+    "quantity": 2,
+    "unit": "ud"
+  },
+  {
+    "id": "tortitas-ing-3",
+    "recipe_id": "tortitas",
+    "position": 3,
+    "product_id": "leche",
+    "name": "Leche entera",
+    "quantity": 300,
+    "unit": "ml"
+  },
+  {
+    "id": "tortitas-ing-4",
+    "recipe_id": "tortitas",
+    "position": 4,
+    "product_id": "mantequilla",
+    "name": "Mantequilla",
+    "quantity": 30,
+    "unit": "g"
+  },
+  {
+    "id": "tortitas-ing-5",
+    "recipe_id": "tortitas",
+    "position": 5,
+    "product_id": "azucar",
+    "name": "Azúcar",
+    "quantity": 20,
+    "unit": "g"
+  },
+  {
+    "id": "tostadas-tomate-ing-1",
+    "recipe_id": "tostadas-tomate",
+    "position": 1,
+    "product_id": "pan",
+    "name": "Pan de molde",
+    "quantity": 4,
+    "unit": "ud"
+  },
+  {
+    "id": "tostadas-tomate-ing-2",
+    "recipe_id": "tostadas-tomate",
+    "position": 2,
+    "product_id": "tomate",
+    "name": "Tomate",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "tostadas-tomate-ing-3",
+    "recipe_id": "tostadas-tomate",
+    "position": 3,
+    "product_id": "aceite",
+    "name": "Aceite de oliva",
+    "quantity": 15,
+    "unit": "ml"
+  },
+  {
+    "id": "tostadas-tomate-ing-4",
+    "recipe_id": "tostadas-tomate",
+    "position": 4,
+    "product_id": "ajo",
+    "name": "Ajo",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "yogur-manzana-avena-ing-1",
+    "recipe_id": "yogur-manzana-avena",
+    "position": 1,
+    "product_id": "yogur",
+    "name": "Yogur natural",
+    "quantity": 2,
+    "unit": "ud"
+  },
+  {
+    "id": "yogur-manzana-avena-ing-2",
+    "recipe_id": "yogur-manzana-avena",
+    "position": 2,
+    "product_id": "manzana",
+    "name": "Manzana",
+    "quantity": 1,
+    "unit": "ud"
+  },
+  {
+    "id": "yogur-manzana-avena-ing-3",
+    "recipe_id": "yogur-manzana-avena",
+    "position": 3,
+    "product_id": "avena",
+    "name": "Copos de avena",
+    "quantity": 30,
+    "unit": "g"
+  }
+]

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { IndexedDbRepository } from '../db/indexedDbRepository';
 import type { KitchenRepository } from '../db/repository';
+import { isConfigured, loadConfig, loadFromPublished, saveToRepo } from '../services/githubSync';
 import { consumeRecipe } from '../services/recipeService';
 import { adjustQuantity } from '../services/stockService';
 import {
@@ -31,6 +32,12 @@ interface AppState {
   shoppingLists: ShoppingList[];
   mealPlan: MealEntry[];
   settings: Settings;
+
+  /** Hay cambios locales que aún no están en el repositorio. */
+  dirty: boolean;
+  sync: { state: 'idle' | 'working' | 'done' | 'error'; message: string };
+  saveToRepository(): Promise<void>;
+  loadFromRepository(): Promise<void>;
 
   init(): Promise<void>;
   dismissError(): void;
@@ -64,12 +71,16 @@ interface AppState {
 const listName = () => `Lista del ${new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long' }).format(new Date())}`;
 const newList = (): ShoppingList => ({ id: newId('sl'), name: listName(), createdAt: new Date().toISOString(), archived: false, items: [] });
 
+const DIRTY_KEY = 'kitchenstock.dirty';
+
 export const selectActiveList = (s: Pick<AppState, 'shoppingLists'>): ShoppingList | undefined =>
   s.shoppingLists.find((l) => !l.archived);
 
 export const useAppStore = create<AppState>((set, get) => {
   /** Ejecuta una escritura en el repositorio y muestra el error si falla. */
   const persist = (op: () => Promise<unknown>) => {
+    localStorage.setItem(DIRTY_KEY, '1');
+    set({ dirty: true });
     op().catch((e: unknown) => set({ error: `No se pudo guardar: ${e instanceof Error ? e.message : String(e)}` }));
   };
 
@@ -94,6 +105,8 @@ export const useAppStore = create<AppState>((set, get) => {
   return {
     ready: false,
     error: null,
+    dirty: localStorage.getItem(DIRTY_KEY) === '1',
+    sync: { state: 'idle', message: '' },
     products: [],
     recipes: [],
     shoppingLists: [],
@@ -215,11 +228,43 @@ export const useAppStore = create<AppState>((set, get) => {
       set({ settings });
       persist(() => repository.saveSettings(settings));
     },
+    async saveToRepository() {
+      const config = loadConfig();
+      if (!isConfigured(config)) return set({ sync: { state: 'error', message: 'Configura el token de GitHub en Configuración.' } });
+      set({ sync: { state: 'working', message: 'Guardando en el repositorio…' } });
+      try {
+        const { products, recipes, shoppingLists, mealPlan, settings } = get();
+        const changed = await saveToRepo(config, { products, recipes, shoppingLists, mealPlan, settings });
+        localStorage.removeItem(DIRTY_KEY);
+        set({
+          dirty: false,
+          sync: { state: 'done', message: changed ? 'Guardado en el repositorio. La app se actualizará sola en ~1 minuto.' : 'No había cambios que guardar.' },
+        });
+      } catch (e) {
+        set({ sync: { state: 'error', message: e instanceof Error ? e.message : 'No se pudo guardar' } });
+      }
+    },
+    async loadFromRepository() {
+      set({ sync: { state: 'working', message: 'Descargando datos del repositorio…' } });
+      try {
+        const data = await loadFromPublished();
+        await repository.replace(data);
+        applyData(data);
+        localStorage.removeItem(DIRTY_KEY);
+        set({ dirty: false, sync: { state: 'done', message: 'Datos cargados desde el repositorio.' } });
+      } catch (e) {
+        set({ sync: { state: 'error', message: e instanceof Error ? e.message : 'No se pudo cargar' } });
+      }
+    },
     async resetDemoData() {
       applyData(await repository.reset());
+      localStorage.setItem(DIRTY_KEY, '1');
+      set({ dirty: true });
     },
     async clearAllData() {
       applyData(await repository.clear());
+      localStorage.setItem(DIRTY_KEY, '1');
+      set({ dirty: true });
     },
   };
 });

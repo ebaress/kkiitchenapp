@@ -1,0 +1,44 @@
+[
+  {
+    "code": "ud",
+    "name": "Unidades",
+    "dimension": "count",
+    "factor_to_base": 1
+  },
+  {
+    "code": "g",
+    "name": "Gramos",
+    "dimension": "mass",
+    "factor_to_base": 1
+  },
+  {
+    "code": "kg",
+    "name": "Kilogramos",
+    "dimension": "mass",
+    "factor_to_base": 1000
+  },
+  {
+    "code": "ml",
+    "name": "Mililitros",
+    "dimension": "volume",
+    "factor_to_base": 1
+  },
+  {
+    "code": "l",
+    "name": "Litros",
+    "dimension": "volume",
+    "factor_to_base": 1000
+  },
+  {
+    "code": "paq",
+    "name": "Paquetes",
+    "dimension": "pack",
+    "factor_to_base": 1
+  },
+  {
+    "code": "lata",
+    "name": "Latas / botes",
+    "dimension": "can",
+    "factor_to_base": 1
+  }
+]

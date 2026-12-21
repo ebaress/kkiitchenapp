@@ -24,14 +24,15 @@ npm run icons      # regenera los iconos PNG desde public/icons/icon.svg
 ## Arquitectura
 ```
 src/
-  data/       JSON iniciales (inventario, recetas, ajustes) – solo lectura
   db/         KitchenRepository (interfaz) + IndexedDbRepository + seed
   services/   Lógica de negocio pura (stock, compras, recetas, menús) + tests
   store/      Zustand: estado en memoria + escritura en el repositorio
   features/   Componentes por dominio (inventory, shopping-list, recipes, meal-planner)
   pages/      Pantallas;  components/ → UI reutilizable y layout;  hooks/, utils/, types/
 ```
-- **Datos iniciales vs. del usuario**: los JSON de `src/data` solo se usan para sembrar IndexedDB la primera vez (o al "Restaurar demo"); a partir de ahí manda IndexedDB.
+- **Datos iniciales vs. del usuario**: las tablas de `public/db/*.json` siembran IndexedDB la primera vez (o al «Restaurar demo»); a partir de ahí manda IndexedDB.
+- **Esquema relacional en JSON** (`src/db/relational.ts`): `units`, `product_categories`, `locations`, `products`, `recipes`, `recipe_ingredients`, `recipe_steps`, `tags`, `recipe_tags`, `shopping_lists`, `shopping_list_items`, `meal_plan`, `settings`; una tabla por archivo, con claves foráneas, listo para migrar a una BD real.
+- **Guardar en el repositorio**: en Configuración se indica un token fine-grained (solo este repo, *Contents: Read and write*). El botón **Guardar** hace un único commit con todas las tablas en `public/db/`, lo que dispara el despliegue y la PWA se actualiza sola. **Cargar desde el repositorio** descarga las tablas publicadas. El token se guarda solo en el navegador. Si el repo es público, los datos también.
 - **Migrar a API REST**: implementar `KitchenRepository` (`src/db/repository.ts`) contra el backend y cambiar la instancia en `src/store/useAppStore.ts`. Los servicios no dependen de la persistencia.
 - Enrutado con `HashRouter` para que funcione en cualquier hosting estático.
 

@@ -14,6 +14,8 @@ const UNIT_INFO: Record<Unit, { label: string; name: string; dimension: Dimensio
 
 export const UNITS = Object.keys(UNIT_INFO) as Unit[];
 export const unitName = (u: Unit): string => UNIT_INFO[u].name;
+export const unitDimension = (u: Unit): string => UNIT_INFO[u].dimension;
+export const unitFactor = (u: Unit): number => UNIT_INFO[u].factor;
 
 const EPS = 1e-6;
 

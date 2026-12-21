@@ -27,6 +27,8 @@ export interface KitchenRepository {
   saveSettings(settings: Settings): Promise<void>;
   /** Restaura los datos de demostración, descartando los cambios del usuario. */
   reset(): Promise<AppData>;
+  /** Sustituye todos los datos locales (p. ej. al cargar desde el repositorio). */
+  replace(data: AppData): Promise<void>;
   /** Borra todo el contenido (sin datos de demo). */
   clear(): Promise<AppData>;
 }

@@ -1,0 +1,126 @@
+[
+  {
+    "recipe_id": "arroz-pollo",
+    "tag_id": "tag-familiar"
+  },
+  {
+    "recipe_id": "bizcocho-yogur",
+    "tag_id": "tag-dulce"
+  },
+  {
+    "recipe_id": "bizcocho-yogur",
+    "tag_id": "tag-vegetariano"
+  },
+  {
+    "recipe_id": "crema-zanahoria",
+    "tag_id": "tag-saludable"
+  },
+  {
+    "recipe_id": "crema-zanahoria",
+    "tag_id": "tag-vegetariano"
+  },
+  {
+    "recipe_id": "ensalada-atun",
+    "tag_id": "tag-rapido"
+  },
+  {
+    "recipe_id": "ensalada-atun",
+    "tag_id": "tag-saludable"
+  },
+  {
+    "recipe_id": "espaguetis-bolonesa",
+    "tag_id": "tag-familiar"
+  },
+  {
+    "recipe_id": "gachas-avena",
+    "tag_id": "tag-rapido"
+  },
+  {
+    "recipe_id": "gachas-avena",
+    "tag_id": "tag-saludable"
+  },
+  {
+    "recipe_id": "gachas-avena",
+    "tag_id": "tag-vegetariano"
+  },
+  {
+    "recipe_id": "garbanzos-espinacas",
+    "tag_id": "tag-rapido"
+  },
+  {
+    "recipe_id": "garbanzos-espinacas",
+    "tag_id": "tag-saludable"
+  },
+  {
+    "recipe_id": "garbanzos-espinacas",
+    "tag_id": "tag-vegano"
+  },
+  {
+    "recipe_id": "lentejas-estofadas",
+    "tag_id": "tag-legumbres"
+  },
+  {
+    "recipe_id": "lentejas-estofadas",
+    "tag_id": "tag-saludable"
+  },
+  {
+    "recipe_id": "pasta-tomate-queso",
+    "tag_id": "tag-rapido"
+  },
+  {
+    "recipe_id": "pasta-tomate-queso",
+    "tag_id": "tag-vegetariano"
+  },
+  {
+    "recipe_id": "pollo-champinones",
+    "tag_id": "tag-proteico"
+  },
+  {
+    "recipe_id": "pollo-champinones",
+    "tag_id": "tag-rapido"
+  },
+  {
+    "recipe_id": "salmon-horno",
+    "tag_id": "tag-pescado"
+  },
+  {
+    "recipe_id": "salmon-horno",
+    "tag_id": "tag-saludable"
+  },
+  {
+    "recipe_id": "tortilla-patatas",
+    "tag_id": "tag-clasico"
+  },
+  {
+    "recipe_id": "tortilla-patatas",
+    "tag_id": "tag-vegetariano"
+  },
+  {
+    "recipe_id": "tortitas",
+    "tag_id": "tag-dulce"
+  },
+  {
+    "recipe_id": "tortitas",
+    "tag_id": "tag-vegetariano"
+  },
+  {
+    "recipe_id": "tostadas-tomate",
+    "tag_id": "tag-rapido"
+  },
+  {
+    "recipe_id": "tostadas-tomate",
+    "tag_id": "tag-vegano"
+  },
+  {
+    "recipe_id": "yogur-manzana-avena",
+    "tag_id": "tag-rapido"
+  },
+  {
+    "recipe_id": "yogur-manzana-avena",
+    "tag_id": "tag-saludable"
+  },
+  {
+    "recipe_id": "yogur-manzana-avena",
+    "tag_id": "tag-vegetariano"
+  }
+]

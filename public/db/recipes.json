@@ -1,0 +1,167 @@
+[
+  {
+    "id": "arroz-pollo",
+    "name": "Arroz con pollo",
+    "description": "Arroz meloso con pollo y verduras.",
+    "emoji": "🍗",
+    "image_url": null,
+    "servings": 4,
+    "prep_time_min": 45,
+    "difficulty": "media",
+    "category": "comida"
+  },
+  {
+    "id": "bizcocho-yogur",
+    "name": "Bizcocho de yogur",
+    "description": "Bizcocho casero esponjoso.",
+    "emoji": "🍰",
+    "image_url": null,
+    "servings": 8,
+    "prep_time_min": 50,
+    "difficulty": "media",
+    "category": "postre"
+  },
+  {
+    "id": "crema-zanahoria",
+    "name": "Crema de zanahoria",
+    "description": "Crema suave y ligera.",
+    "emoji": "🥕",
+    "image_url": null,
+    "servings": 4,
+    "prep_time_min": 30,
+    "difficulty": "fácil",
+    "category": "cena"
+  },
+  {
+    "id": "ensalada-atun",
+    "name": "Ensalada de atún",
+    "description": "Ensalada fresca y rápida.",
+    "emoji": "🥗",
+    "image_url": null,
+    "servings": 2,
+    "prep_time_min": 10,
+    "difficulty": "fácil",
+    "category": "cena"
+  },
+  {
+    "id": "espaguetis-bolonesa",
+    "name": "Espaguetis a la boloñesa",
+    "description": "Pasta con salsa de carne y tomate.",
+    "emoji": "🍝",
+    "image_url": null,
+    "servings": 4,
+    "prep_time_min": 40,
+    "difficulty": "fácil",
+    "category": "comida"
+  },
+  {
+    "id": "gachas-avena",
+    "name": "Gachas de avena con plátano",
+    "description": "Desayuno saciante y saludable.",
+    "emoji": "🥣",
+    "image_url": null,
+    "servings": 1,
+    "prep_time_min": 10,
+    "difficulty": "fácil",
+    "category": "desayuno"
+  },
+  {
+    "id": "garbanzos-espinacas",
+    "name": "Garbanzos con espinacas",
+    "description": "Plato vegano lleno de proteína.",
+    "emoji": "🥬",
+    "image_url": null,
+    "servings": 2,
+    "prep_time_min": 25,
+    "difficulty": "fácil",
+    "category": "comida"
+  },
+  {
+    "id": "lentejas-estofadas",
+    "name": "Lentejas estofadas",
+    "description": "Plato de cuchara reconfortante y completo.",
+    "emoji": "🥘",
+    "image_url": null,
+    "servings": 4,
+    "prep_time_min": 60,
+    "difficulty": "media",
+    "category": "comida"
+  },
+  {
+    "id": "pasta-tomate-queso",
+    "name": "Pasta con tomate y queso",
+    "description": "Un clásico rápido de entre semana.",
+    "emoji": "🧀",
+    "image_url": null,
+    "servings": 2,
+    "prep_time_min": 20,
+    "difficulty": "fácil",
+    "category": "comida"
+  },
+  {
+    "id": "pollo-champinones",
+    "name": "Pollo con champiñones al ajillo",
+    "description": "Salteado rápido y sabroso.",
+    "emoji": "🍄",
+    "image_url": null,
+    "servings": 2,
+    "prep_time_min": 25,
+    "difficulty": "fácil",
+    "category": "cena"
+  },
+  {
+    "id": "salmon-horno",
+    "name": "Salmón al horno con patatas",
+    "description": "Salmón jugoso con patatas panadera.",
+    "emoji": "🐟",
+    "image_url": null,
+    "servings": 2,
+    "prep_time_min": 35,
+    "difficulty": "fácil",
+    "category": "cena"
+  },
+  {
+    "id": "tortilla-patatas",
+    "name": "Tortilla de patatas",
+    "description": "La clásica tortilla española, jugosa por dentro.",
+    "emoji": "🍳",
+    "image_url": null,
+    "servings": 4,
+    "prep_time_min": 30,
+    "difficulty": "media",
+    "category": "cena"
+  },
+  {
+    "id": "tortitas",
+    "name": "Tortitas (pancakes)",
+    "description": "Desayuno dulce y esponjoso.",
+    "emoji": "🥞",
+    "image_url": null,
+    "servings": 3,
+    "prep_time_min": 25,
+    "difficulty": "fácil",
+    "category": "desayuno"
+  },
+  {
+    "id": "tostadas-tomate",
+    "name": "Tostadas con tomate",
+    "description": "Desayuno mediterráneo en 5 minutos.",
+    "emoji": "🍅",
+    "image_url": null,
+    "servings": 2,
+    "prep_time_min": 5,
+    "difficulty": "fácil",
+    "category": "desayuno"
+  },
+  {
+    "id": "yogur-manzana-avena",
+    "name": "Yogur con manzana y avena",
+    "description": "Postre o merienda saludable.",
+    "emoji": "🍎",
+    "image_url": null,
+    "servings": 1,
+    "prep_time_min": 5,
+    "difficulty": "fácil",
+    "category": "postre"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "cat-bebidas",
+    "name": "Bebidas"
+  },
+  {
+    "id": "cat-carnes-y-pescados",
+    "name": "Carnes y pescados"
+  },
+  {
+    "id": "cat-condimentos",
+    "name": "Condimentos"
+  },
+  {
+    "id": "cat-congelados",
+    "name": "Congelados"
+  },
+  {
+    "id": "cat-conservas",
+    "name": "Conservas"
+  },
+  {
+    "id": "cat-despensa",
+    "name": "Despensa"
+  },
+  {
+    "id": "cat-frutas",
+    "name": "Frutas"
+  },
+  {
+    "id": "cat-huevos",
+    "name": "Huevos"
+  },
+  {
+    "id": "cat-lacteos",
+    "name": "Lácteos"
+  },
+  {
+    "id": "cat-legumbres",
+    "name": "Legumbres"
+  },
+  {
+    "id": "cat-panaderia",
+    "name": "Panadería"
+  },
+  {
+    "id": "cat-pasta-y-arroz",
+    "name": "Pasta y arroz"
+  },
+  {
+    "id": "cat-verduras",
+    "name": "Verduras"
+  }
+]
