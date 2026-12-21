@@ -1,0 +1,91 @@
+import { Package, Plus, Search } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Button, EmptyState, Input, PageHeader, Select } from '../components/ui';
+import { ProductForm } from '../features/inventory/ProductForm';
+import { ProductRow } from '../features/inventory/ProductRow';
+import { QuickAdjustSheet } from '../features/inventory/QuickAdjustSheet';
+import { STATUS_LABELS } from '../features/inventory/StockBadge';
+import { useCategories, useLocations } from '../hooks/useKitchen';
+import { filterAndSortProducts, type ProductFilters, type SortKey } from '../services/stockService';
+import { useAppStore } from '../store/useAppStore';
+import type { Product, StockStatus } from '../types';
+
+export function InventoryPage() {
+  const { products, settings, saveProduct, deleteProduct, adjustProduct, setProductQuantity } = useAppStore();
+  const categories = useCategories();
+  const locations = useLocations();
+  const [filters, setFilters] = useState<ProductFilters>({ sort: 'status' });
+  const [editing, setEditing] = useState<Product | 'new' | null>(null);
+  const [quickId, setQuickId] = useState<string | null>(null);
+
+  const visible = useMemo(() => filterAndSortProducts(products, filters), [products, filters]);
+  const quick = products.find((p) => p.id === quickId);
+  const set = <K extends keyof ProductFilters>(k: K, v: ProductFilters[K]) => setFilters({ ...filters, [k]: v });
+
+  return (
+    <>
+      <PageHeader
+        title="Mi stock"
+        subtitle={`${products.length} productos`}
+        actions={<Button onClick={() => setEditing('new')}><Plus size={18} /> <span className="hidden sm:inline">Añadir</span></Button>}
+      />
+      <div className="relative mb-3">
+        <Search size={18} className="pointer-events-none absolute left-3 top-3 text-slate-400" aria-hidden />
+        <Input aria-label="Buscar producto" type="search" placeholder="Buscar producto…" className="pl-10" value={filters.search ?? ''} onChange={(e) => set('search', e.target.value)} />
+      </div>
+      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <Select aria-label="Categoría" value={filters.category ?? ''} onChange={(e) => set('category', e.target.value)}>
+          <option value="">Categorías</option>
+          {categories.map((c) => <option key={c}>{c}</option>)}
+        </Select>
+        <Select aria-label="Ubicación" value={filters.location ?? ''} onChange={(e) => set('location', e.target.value)}>
+          <option value="">Ubicaciones</option>
+          {locations.map((c) => <option key={c}>{c}</option>)}
+        </Select>
+        <Select aria-label="Estado" value={filters.status ?? ''} onChange={(e) => set('status', e.target.value as StockStatus | '')}>
+          <option value="">Todos los estados</option>
+          {(Object.keys(STATUS_LABELS) as StockStatus[]).map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
+        </Select>
+        <Select aria-label="Ordenar por" value={filters.sort} onChange={(e) => set('sort', e.target.value as SortKey)}>
+          <option value="status">Ordenar: estado</option>
+          <option value="name">Ordenar: nombre</option>
+          <option value="quantity">Ordenar: cantidad</option>
+        </Select>
+      </div>
+
+      {visible.length === 0 ? (
+        <EmptyState
+          icon={<Package size={40} />}
+          title={products.length ? 'Ningún producto coincide con los filtros' : 'Todavía no hay productos'}
+          text={products.length ? undefined : 'Añade tu primer producto para empezar a controlar el stock.'}
+          action={!products.length && <Button onClick={() => setEditing('new')}>Añadir producto</Button>}
+        />
+      ) : (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {visible.map((p) => (
+            <ProductRow
+              key={p.id}
+              product={p}
+              warningDays={settings.expiryWarningDays}
+              onAdjust={(d) => adjustProduct(p.id, d)}
+              onQuick={() => setQuickId(p.id)}
+              onEdit={() => setEditing(p)}
+            />
+          ))}
+        </div>
+      )}
+
+      {editing && (
+        <ProductForm
+          product={editing === 'new' ? undefined : editing}
+          onSave={saveProduct}
+          onDelete={editing === 'new' ? undefined : () => deleteProduct(editing.id)}
+          onClose={() => setEditing(null)}
+        />
+      )}
+      {quick && (
+        <QuickAdjustSheet product={quick} onAdjust={(d) => adjustProduct(quick.id, d)} onSet={(q) => setProductQuantity(quick.id, q)} onClose={() => setQuickId(null)} />
+      )}
+    </>
+  );
+}
