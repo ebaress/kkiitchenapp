@@ -1,10 +1,43 @@
-import { Archive, History, RefreshCw, ShoppingCart } from 'lucide-react';
+import { Archive, Copy, Download, History, RefreshCw, Share2, ShoppingCart } from 'lucide-react';
 import { useState } from 'react';
 import { Button, Card, EmptyState, PageHeader, Sheet } from '../components/ui';
 import { AddItemForm } from '../features/shopping-list/AddItemForm';
 import { ShoppingItemRow } from '../features/shopping-list/ShoppingItemRow';
 import { groupByCategory } from '../services/shoppingService';
+import { listToHtml, listToText } from '../services/shoppingExport';
+import type { ShoppingList } from '../types';
 import { selectActiveList, useAppStore } from '../store/useAppStore';
+
+async function share(list: ShoppingList) {
+  const text = listToText(list);
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: list.name, text });
+    } catch {
+      /* el usuario canceló */
+    }
+  } else {
+    await navigator.clipboard?.writeText(text);
+    window.alert('Lista copiada al portapapeles.');
+  }
+}
+
+function download(list: ShoppingList) {
+  const url = URL.createObjectURL(new Blob([listToHtml(list)], { type: 'text/html' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: `${list.name.replace(/[^\w-]+/g, '_')}.html` });
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function ExportButtons({ list }: { list: ShoppingList }) {
+  return (
+    <>
+      <Button size="sm" variant="secondary" onClick={() => void share(list)}><Share2 size={14} /> Compartir</Button>
+      <Button size="sm" variant="secondary" aria-label="Copiar texto" onClick={() => void navigator.clipboard?.writeText(listToText(list))}><Copy size={14} /></Button>
+      <Button size="sm" variant="secondary" aria-label="Descargar lista para tachar" onClick={() => download(list)}><Download size={14} /></Button>
+    </>
+  );
+}
 
 export function ShoppingPage() {
   const store = useAppStore();
@@ -38,6 +71,12 @@ export function ShoppingPage() {
           </Button>
         )}
       </div>
+      {list && list.items.length > 0 && (
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <span className="text-xs text-slate-500">Enviar lista:</span>
+          <ExportButtons list={list} />
+        </div>
+      )}
       <AddItemForm onAdd={(r) => store.addShoppingRequirements([r], 'manual')} />
 
       {!list || list.items.length === 0 ? (
@@ -93,9 +132,10 @@ export function ShoppingPage() {
               {archived.map((l) => (
                 <li key={l.id} className="rounded-xl border border-slate-200 p-3">
                   <p className="font-medium">{l.name}</p>
-                  <p className="text-xs text-slate-500">{l.items.length} productos: {l.items.slice(0, 5).map((i) => i.name).join(', ')}{l.items.length > 5 && '…'}</p>
-                  <div className="mt-2 flex gap-2">
+                  <p className="text-xs text-slate-500">{new Date(l.createdAt).toLocaleDateString('es-ES')} · {l.items.filter((i) => i.checked).length}/{l.items.length} comprados: {l.items.slice(0, 5).map((i) => i.name).join(', ')}{l.items.length > 5 && '…'}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
                     <Button size="sm" variant="secondary" onClick={() => { store.restoreShoppingList(l.id); setHistory(false); }}>Reabrir</Button>
+                    <ExportButtons list={l} />
                     <Button size="sm" variant="ghost" onClick={() => window.confirm('¿Eliminar esta lista?') && store.deleteShoppingList(l.id)}>Eliminar</Button>
                   </div>
                 </li>
