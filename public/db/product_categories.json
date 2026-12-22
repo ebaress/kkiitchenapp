@@ -1,5 +1,9 @@
 [
   {
+    "id": "cat-otros",
+    "name": "Otros"
+  },
+  {
     "id": "cat-verduras",
     "name": "Verduras"
   }
