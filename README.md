@@ -52,4 +52,4 @@ El botón **Guardar** de la barra superior pide el token en el momento la primer
 
 ## Historial y listas para compartir
 
-«Guardar y cerrar» archiva la lista; el historial (icono de reloj) muestra fecha y compras hechas, y permite reabrirla. Cada lista se puede **compartir** como texto con casillas (☐/☑), copiar, o **descargar como HTML** autónomo: quien lo abra puede tachar productos sin instalar nada (su estado se guarda en su navegador).
+«Guardar y cerrar» archiva la lista; el botón «Historial» muestra fecha y compras hechas, y permite reabrirla. Cada lista se puede **compartir** como texto con casillas (☐/☑), copiar, o **descargar como HTML** autónomo: quien lo abra puede tachar productos sin instalar nada (su estado se guarda en su navegador).

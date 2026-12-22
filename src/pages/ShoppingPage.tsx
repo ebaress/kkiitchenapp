@@ -22,19 +22,27 @@ async function share(list: ShoppingList) {
   }
 }
 
-function download(list: ShoppingList) {
-  const url = URL.createObjectURL(new Blob([listToHtml(list)], { type: 'text/html' }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: `${list.name.replace(/[^\w-]+/g, '_')}.html` });
-  a.click();
+async function shareChecklist(list: ShoppingList) {
+  const file = new File([listToHtml(list)], `${list.name.replace(/[^\w-]+/g, '_')}.html`, { type: 'text/html' });
+  if (navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ title: list.name, files: [file] });
+    } catch {
+      /* el usuario canceló */
+    }
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  Object.assign(document.createElement('a'), { href: url, download: file.name }).click();
   URL.revokeObjectURL(url);
 }
 
 function ExportButtons({ list }: { list: ShoppingList }) {
   return (
     <>
-      <Button size="sm" variant="secondary" onClick={() => void share(list)}><Share2 size={14} /> Compartir</Button>
+      <Button size="sm" variant="secondary" onClick={() => void shareChecklist(list)}><Download size={14} /> Lista para tachar (HTML)</Button>
+      <Button size="sm" variant="secondary" onClick={() => void share(list)}><Share2 size={14} /> Texto</Button>
       <Button size="sm" variant="secondary" aria-label="Copiar texto" onClick={() => void navigator.clipboard?.writeText(listToText(list))}><Copy size={14} /></Button>
-      <Button size="sm" variant="secondary" aria-label="Descargar lista para tachar" onClick={() => download(list)}><Download size={14} /></Button>
     </>
   );
 }
@@ -53,8 +61,8 @@ export function ShoppingPage() {
         title="Lista de la compra"
         subtitle={list ? `${pending.length} pendientes · ${done.length} comprados` : 'Genérala desde tu inventario'}
         actions={
-          <Button variant="secondary" aria-label="Listas anteriores" onClick={() => setHistory(true)}>
-            <History size={18} />
+          <Button variant="secondary" onClick={() => setHistory(true)}>
+            <History size={18} /> Historial{archived.length > 0 && ` (${archived.length})`}
           </Button>
         }
       />
