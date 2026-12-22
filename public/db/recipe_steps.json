@@ -1,1 +1,290 @@
-[]
+[
+  {
+    "id": "arroz-pollo-step-1",
+    "recipe_id": "arroz-pollo",
+    "position": 1,
+    "text": "Dora el pollo troceado con sal."
+  },
+  {
+    "id": "arroz-pollo-step-2",
+    "recipe_id": "arroz-pollo",
+    "position": 2,
+    "text": "Añade cebolla, ajo, pimiento y tomate y sofríe."
+  },
+  {
+    "id": "arroz-pollo-step-3",
+    "recipe_id": "arroz-pollo",
+    "position": 3,
+    "text": "Incorpora el arroz y el doble de agua."
+  },
+  {
+    "id": "arroz-pollo-step-4",
+    "recipe_id": "arroz-pollo",
+    "position": 4,
+    "text": "Cuece 18 minutos y deja reposar."
+  },
+  {
+    "id": "bizcocho-yogur-step-1",
+    "recipe_id": "bizcocho-yogur",
+    "position": 1,
+    "text": "Mezcla yogur, huevos, azúcar y aceite."
+  },
+  {
+    "id": "bizcocho-yogur-step-2",
+    "recipe_id": "bizcocho-yogur",
+    "position": 2,
+    "text": "Añade la harina tamizada."
+  },
+  {
+    "id": "bizcocho-yogur-step-3",
+    "recipe_id": "bizcocho-yogur",
+    "position": 3,
+    "text": "Hornea 40 minutos a 180 °C."
+  },
+  {
+    "id": "crema-zanahoria-step-1",
+    "recipe_id": "crema-zanahoria",
+    "position": 1,
+    "text": "Pela y trocea las verduras."
+  },
+  {
+    "id": "crema-zanahoria-step-2",
+    "recipe_id": "crema-zanahoria",
+    "position": 2,
+    "text": "Cuécelas 20 minutos cubiertas de agua."
+  },
+  {
+    "id": "crema-zanahoria-step-3",
+    "recipe_id": "crema-zanahoria",
+    "position": 3,
+    "text": "Tritura con aceite y sal."
+  },
+  {
+    "id": "ensalada-atun-step-1",
+    "recipe_id": "ensalada-atun",
+    "position": 1,
+    "text": "Lava y trocea la lechuga y el tomate."
+  },
+  {
+    "id": "ensalada-atun-step-2",
+    "recipe_id": "ensalada-atun",
+    "position": 2,
+    "text": "Añade la cebolla en juliana y el atún."
+  },
+  {
+    "id": "ensalada-atun-step-3",
+    "recipe_id": "ensalada-atun",
+    "position": 3,
+    "text": "Aliña con aceite y sal."
+  },
+  {
+    "id": "espaguetis-bolonesa-step-1",
+    "recipe_id": "espaguetis-bolonesa",
+    "position": 1,
+    "text": "Sofríe la cebolla y el ajo picados."
+  },
+  {
+    "id": "espaguetis-bolonesa-step-2",
+    "recipe_id": "espaguetis-bolonesa",
+    "position": 2,
+    "text": "Añade la carne picada y dora."
+  },
+  {
+    "id": "espaguetis-bolonesa-step-3",
+    "recipe_id": "espaguetis-bolonesa",
+    "position": 3,
+    "text": "Incorpora el tomate triturado y cocina 20 minutos."
+  },
+  {
+    "id": "espaguetis-bolonesa-step-4",
+    "recipe_id": "espaguetis-bolonesa",
+    "position": 4,
+    "text": "Cuece la pasta, mezcla con la salsa y sirve con queso rallado."
+  },
+  {
+    "id": "gachas-avena-step-1",
+    "recipe_id": "gachas-avena",
+    "position": 1,
+    "text": "Calienta la leche con la avena 5 minutos removiendo."
+  },
+  {
+    "id": "gachas-avena-step-2",
+    "recipe_id": "gachas-avena",
+    "position": 2,
+    "text": "Añade el azúcar."
+  },
+  {
+    "id": "gachas-avena-step-3",
+    "recipe_id": "gachas-avena",
+    "position": 3,
+    "text": "Sirve con plátano en rodajas."
+  },
+  {
+    "id": "garbanzos-espinacas-step-1",
+    "recipe_id": "garbanzos-espinacas",
+    "position": 1,
+    "text": "Sofríe el ajo laminado."
+  },
+  {
+    "id": "garbanzos-espinacas-step-2",
+    "recipe_id": "garbanzos-espinacas",
+    "position": 2,
+    "text": "Añade las espinacas descongeladas."
+  },
+  {
+    "id": "garbanzos-espinacas-step-3",
+    "recipe_id": "garbanzos-espinacas",
+    "position": 3,
+    "text": "Incorpora los garbanzos escurridos y cocina 10 minutos."
+  },
+  {
+    "id": "lentejas-estofadas-step-1",
+    "recipe_id": "lentejas-estofadas",
+    "position": 1,
+    "text": "Sofríe las verduras picadas."
+  },
+  {
+    "id": "lentejas-estofadas-step-2",
+    "recipe_id": "lentejas-estofadas",
+    "position": 2,
+    "text": "Añade las lentejas y cubre con agua."
+  },
+  {
+    "id": "lentejas-estofadas-step-3",
+    "recipe_id": "lentejas-estofadas",
+    "position": 3,
+    "text": "Cuece a fuego lento 40 minutos."
+  },
+  {
+    "id": "lentejas-estofadas-step-4",
+    "recipe_id": "lentejas-estofadas",
+    "position": 4,
+    "text": "Rectifica de sal y sirve."
+  },
+  {
+    "id": "pasta-tomate-queso-step-1",
+    "recipe_id": "pasta-tomate-queso",
+    "position": 1,
+    "text": "Cuece la pasta."
+  },
+  {
+    "id": "pasta-tomate-queso-step-2",
+    "recipe_id": "pasta-tomate-queso",
+    "position": 2,
+    "text": "Sofríe el ajo y añade el tomate 10 minutos."
+  },
+  {
+    "id": "pasta-tomate-queso-step-3",
+    "recipe_id": "pasta-tomate-queso",
+    "position": 3,
+    "text": "Mezcla y espolvorea queso."
+  },
+  {
+    "id": "pollo-champinones-step-1",
+    "recipe_id": "pollo-champinones",
+    "position": 1,
+    "text": "Dora los ajos laminados en aceite."
+  },
+  {
+    "id": "pollo-champinones-step-2",
+    "recipe_id": "pollo-champinones",
+    "position": 2,
+    "text": "Añade el pollo en dados y sella."
+  },
+  {
+    "id": "pollo-champinones-step-3",
+    "recipe_id": "pollo-champinones",
+    "position": 3,
+    "text": "Incorpora los champiñones laminados y cocina 10 minutos."
+  },
+  {
+    "id": "salmon-horno-step-1",
+    "recipe_id": "salmon-horno",
+    "position": 1,
+    "text": "Corta las patatas en rodajas y hornéalas 15 minutos a 200 °C."
+  },
+  {
+    "id": "salmon-horno-step-2",
+    "recipe_id": "salmon-horno",
+    "position": 2,
+    "text": "Coloca el salmón encima con ajo, aceite y sal."
+  },
+  {
+    "id": "salmon-horno-step-3",
+    "recipe_id": "salmon-horno",
+    "position": 3,
+    "text": "Hornea 15 minutos más."
+  },
+  {
+    "id": "tortilla-patatas-step-1",
+    "recipe_id": "tortilla-patatas",
+    "position": 1,
+    "text": "Pela y corta las patatas y la cebolla en láminas finas."
+  },
+  {
+    "id": "tortilla-patatas-step-2",
+    "recipe_id": "tortilla-patatas",
+    "position": 2,
+    "text": "Fríelas a fuego medio en el aceite hasta que estén tiernas."
+  },
+  {
+    "id": "tortilla-patatas-step-3",
+    "recipe_id": "tortilla-patatas",
+    "position": 3,
+    "text": "Escúrrelas y mézclalas con los huevos batidos y sal."
+  },
+  {
+    "id": "tortilla-patatas-step-4",
+    "recipe_id": "tortilla-patatas",
+    "position": 4,
+    "text": "Cuaja la tortilla en la sartén, dale la vuelta y termina de cocinar."
+  },
+  {
+    "id": "tortitas-step-1",
+    "recipe_id": "tortitas",
+    "position": 1,
+    "text": "Mezcla harina, azúcar, huevos y leche hasta obtener una masa lisa."
+  },
+  {
+    "id": "tortitas-step-2",
+    "recipe_id": "tortitas",
+    "position": 2,
+    "text": "Funde la mantequilla y añádela."
+  },
+  {
+    "id": "tortitas-step-3",
+    "recipe_id": "tortitas",
+    "position": 3,
+    "text": "Cocina cucharones de masa en una sartén antiadherente."
+  },
+  {
+    "id": "tostadas-tomate-step-1",
+    "recipe_id": "tostadas-tomate",
+    "position": 1,
+    "text": "Tuesta el pan."
+  },
+  {
+    "id": "tostadas-tomate-step-2",
+    "recipe_id": "tostadas-tomate",
+    "position": 2,
+    "text": "Frota con ajo y tomate rallado."
+  },
+  {
+    "id": "tostadas-tomate-step-3",
+    "recipe_id": "tostadas-tomate",
+    "position": 3,
+    "text": "Termina con un chorrito de aceite."
+  },
+  {
+    "id": "yogur-manzana-avena-step-1",
+    "recipe_id": "yogur-manzana-avena",
+    "position": 1,
+    "text": "Trocea la manzana."
+  },
+  {
+    "id": "yogur-manzana-avena-step-2",
+    "recipe_id": "yogur-manzana-avena",
+    "position": 2,
+    "text": "Mézclala con el yogur y la avena."
+  }
+]
