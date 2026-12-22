@@ -4,7 +4,7 @@ import { Button, EmptyState, PageHeader, Select } from '../components/ui';
 import { RecipeCard } from '../features/recipes/RecipeCard';
 import { DIFFICULTIES, RECIPE_CATEGORIES } from '../features/recipes/RecipeForm';
 import { RecipeViewer } from '../features/recipes/RecipeViewer';
-import { useRankedRecipes } from '../hooks/useKitchen';
+import { useRankedRecipes, useVisibleProducts } from '../hooks/useKitchen';
 import { missingRequirements } from '../services/recipeService';
 import { useAppStore } from '../store/useAppStore';
 import type { AvailabilityStatus } from '../types';
@@ -17,7 +17,8 @@ const SECTIONS: { status: AvailabilityStatus; title: string }[] = [
 
 export function CookPage() {
   const ranked = useRankedRecipes();
-  const { products, addShoppingRequirements } = useAppStore();
+  const addShoppingRequirements = useAppStore((s) => s.addShoppingRequirements);
+  const products = useVisibleProducts();
   const [f, setF] = useState({ category: '', maxTime: '', difficulty: '', tag: '', availability: '' });
   const [viewId, setViewId] = useState<string | null>(null);
   const [added, setAdded] = useState<string | null>(null);

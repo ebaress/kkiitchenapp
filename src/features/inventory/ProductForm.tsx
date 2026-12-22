@@ -31,6 +31,7 @@ export function ProductForm({ product, onSave, onDelete, onClose }: Props) {
     location: product?.location ?? 'Despensa',
     expiryDate: product?.expiryDate ?? '',
     notes: product?.notes ?? '',
+    hidden: product?.hidden ?? false,
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
@@ -48,6 +49,8 @@ export function ProductForm({ product, onSave, onDelete, onClose }: Props) {
       location: f.location.trim(),
       expiryDate: f.expiryDate || undefined,
       notes: f.notes.trim() || undefined,
+      base: product?.base,
+      hidden: f.hidden || undefined,
     };
     const errs = validateProduct(candidate);
     setErrors(errs);
@@ -101,6 +104,10 @@ export function ProductForm({ product, onSave, onDelete, onClose }: Props) {
         <Field label="Notas (opcional)" className="col-span-2">
           {(a) => <Textarea {...a} rows={2} value={f.notes} onChange={set('notes')} />}
         </Field>
+        <label className="col-span-2 flex items-center gap-2 text-sm">
+          <input type="checkbox" className="h-5 w-5 accent-emerald-600" checked={f.hidden} onChange={(e) => setF({ ...f, hidden: e.target.checked })} />
+          Ocultar este producto
+        </label>
         <div className="col-span-2 mt-2 flex gap-2">
           {onDelete && (
             <Button

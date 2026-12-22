@@ -11,12 +11,14 @@ const BAR = { out: 'bg-red-500', low: 'bg-amber-500', ok: 'bg-emerald-500', over
 export function ProductRow({
   product,
   warningDays,
+  hidden,
   onAdjust,
   onQuick,
   onEdit,
 }: {
   product: Product;
   warningDays: number;
+  hidden?: boolean;
   onAdjust(delta: number): void;
   onQuick(): void;
   onEdit(): void;
@@ -33,6 +35,7 @@ export function ProductRow({
           <p className="text-xs text-slate-500">{product.category} · {product.location}</p>
         </div>
         <div className="flex items-center gap-1">
+          {hidden && <Badge>Oculto</Badge>}
           <StockBadge status={status} />
           <Button variant="ghost" size="sm" className="!px-2" aria-label={`Editar ${product.name}`} onClick={onEdit}>
             <Pencil size={16} />

@@ -12,10 +12,12 @@ export interface LocationRow { id: string; name: string }
 export interface ProductRow {
   id: string; name: string; category_id: string; location_id: string; quantity: number; unit: Unit;
   min_stock: number; max_stock: number; expiry_date: string | null; notes: string | null;
+  is_base: boolean; hidden: boolean;
 }
 export interface RecipeRow {
   id: string; name: string; description: string; emoji: string | null; image_url: string | null;
   servings: number; prep_time_min: number; difficulty: Difficulty; category: RecipeCategory;
+  is_base: boolean; hidden: boolean;
 }
 export interface RecipeIngredientRow { id: string; recipe_id: string; position: number; product_id: string | null; name: string; quantity: number; unit: Unit }
 export interface RecipeStepRow { id: string; recipe_id: string; position: number; text: string }
@@ -76,11 +78,12 @@ export function toTables(d: AppData): Tables {
     products: d.products.map((p) => ({
       id: p.id, name: p.name, category_id: idOf('cat', p.category), location_id: idOf('loc', p.location),
       quantity: p.quantity, unit: p.unit, min_stock: p.min, max_stock: p.max,
-      expiry_date: p.expiryDate ?? null, notes: p.notes ?? null,
+      expiry_date: p.expiryDate ?? null, notes: p.notes ?? null, is_base: !!p.base, hidden: !!p.hidden,
     })),
     recipes: d.recipes.map((r) => ({
       id: r.id, name: r.name, description: r.description, emoji: r.emoji ?? null, image_url: r.image ?? null,
       servings: r.servings, prep_time_min: r.prepTime, difficulty: r.difficulty, category: r.category,
+      is_base: !!r.base, hidden: !!r.hidden,
     })),
     recipe_ingredients: d.recipes.flatMap((r) =>
       r.ingredients.map((i, n) => ({ id: `${r.id}-ing-${n + 1}`, recipe_id: r.id, position: n + 1, product_id: i.productId ?? null, name: i.name, quantity: i.quantity, unit: i.unit })),
@@ -128,10 +131,12 @@ export function fromTables(t: Tables, defaults: Settings): AppData {
     id: r.id, name: r.name, category: cats.get(r.category_id) ?? 'Otros', location: locs.get(r.location_id) ?? 'Despensa',
     quantity: r.quantity, unit: r.unit, min: r.min_stock, max: r.max_stock,
     expiryDate: r.expiry_date ?? undefined, notes: r.notes ?? undefined,
+    base: r.is_base || undefined, hidden: r.hidden || undefined,
   }));
   const recipes: Recipe[] = t.recipes.map((r) => ({
     id: r.id, name: r.name, description: r.description, emoji: r.emoji ?? undefined, image: r.image_url ?? undefined,
     servings: r.servings, prepTime: r.prep_time_min, difficulty: r.difficulty, category: r.category,
+    base: r.is_base || undefined, hidden: r.hidden || undefined,
     ingredients: ordered(t.recipe_ingredients.filter((i) => i.recipe_id === r.id)).map((i) => ({
       productId: i.product_id ?? undefined, name: i.name, quantity: i.quantity, unit: i.unit,
     })),

@@ -1,11 +1,12 @@
-import { Package, Plus, Search } from 'lucide-react';
+import { Eye, EyeOff, Package, Plus, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button, EmptyState, Input, PageHeader, Select } from '../components/ui';
 import { ProductForm } from '../features/inventory/ProductForm';
 import { ProductRow } from '../features/inventory/ProductRow';
 import { QuickAdjustSheet } from '../features/inventory/QuickAdjustSheet';
 import { STATUS_LABELS } from '../features/inventory/StockBadge';
-import { useCategories, useLocations } from '../hooks/useKitchen';
+import { useCategories, useLocations, useVisibleProducts } from '../hooks/useKitchen';
+import { isVisible } from '../services/visibility';
 import { filterAndSortProducts, type ProductFilters, type SortKey } from '../services/stockService';
 import { useAppStore } from '../store/useAppStore';
 import type { Product, StockStatus } from '../types';
@@ -16,9 +17,12 @@ export function InventoryPage() {
   const locations = useLocations();
   const [filters, setFilters] = useState<ProductFilters>({ sort: 'status' });
   const [editing, setEditing] = useState<Product | 'new' | null>(null);
+  const [showHidden, setShowHidden] = useState(false);
   const [quickId, setQuickId] = useState<string | null>(null);
 
-  const visible = useMemo(() => filterAndSortProducts(products, filters), [products, filters]);
+  const shown = useVisibleProducts();
+  const hiddenCount = products.length - shown.length;
+  const visible = useMemo(() => filterAndSortProducts(showHidden ? products : shown, filters), [showHidden, products, shown, filters]);
   const quick = products.find((p) => p.id === quickId);
   const set = <K extends keyof ProductFilters>(k: K, v: ProductFilters[K]) => setFilters({ ...filters, [k]: v });
 
@@ -26,7 +30,7 @@ export function InventoryPage() {
     <>
       <PageHeader
         title="Mi stock"
-        subtitle={`${products.length} productos`}
+        subtitle={`${shown.length} productos`}
         actions={<Button onClick={() => setEditing('new')}><Plus size={18} /> <span className="hidden sm:inline">Añadir</span></Button>}
       />
       <div className="relative mb-3">
@@ -53,12 +57,17 @@ export function InventoryPage() {
         </Select>
       </div>
 
+      {hiddenCount > 0 && (
+        <button className="mb-3 inline-flex items-center gap-1 text-sm text-slate-500 underline" onClick={() => setShowHidden(!showHidden)}>
+          {showHidden ? <EyeOff size={14} /> : <Eye size={14} />} {showHidden ? 'Ocultar de nuevo' : `Mostrar ${hiddenCount} ocultos`}
+        </button>
+      )}
       {visible.length === 0 ? (
         <EmptyState
           icon={<Package size={40} />}
-          title={products.length ? 'Ningún producto coincide con los filtros' : 'Todavía no hay productos'}
-          text={products.length ? undefined : 'Añade tu primer producto para empezar a controlar el stock.'}
-          action={!products.length && <Button onClick={() => setEditing('new')}>Añadir producto</Button>}
+          title={shown.length || hiddenCount ? 'Ningún producto coincide con los filtros' : 'Todavía no hay productos'}
+          text={shown.length || hiddenCount ? undefined : 'Añade tu primer producto para empezar a controlar el stock.'}
+          action={!shown.length && !hiddenCount && <Button onClick={() => setEditing('new')}>Añadir producto</Button>}
         />
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -67,6 +76,7 @@ export function InventoryPage() {
               key={p.id}
               product={p}
               warningDays={settings.expiryWarningDays}
+              hidden={!isVisible(p, settings)}
               onAdjust={(d) => adjustProduct(p.id, d)}
               onQuick={() => setQuickId(p.id)}
               onEdit={() => setEditing(p)}

@@ -15,6 +15,10 @@ export interface Product {
   /** Fecha ISO (YYYY-MM-DD). */
   expiryDate?: string;
   notes?: string;
+  /** Dato base (común a todos los usuarios, incluido en la app). */
+  base?: boolean;
+  /** Oculto por el usuario. */
+  hidden?: boolean;
 }
 
 export type Difficulty = 'fácil' | 'media' | 'difícil';
@@ -41,6 +45,8 @@ export interface Recipe {
   ingredients: RecipeIngredient[];
   instructions: string[];
   tags: string[];
+  base?: boolean;
+  hidden?: boolean;
 }
 
 export type ShoppingSource = 'auto' | 'manual' | 'recipe' | 'menu';
@@ -80,6 +86,8 @@ export interface MealEntry {
 export interface Settings {
   expiryWarningDays: number;
   autoUpdateStockOnPurchase: boolean;
+  /** Mostrar los datos base (productos y recetas de ejemplo). */
+  showBaseData: boolean;
 }
 
 /** Necesidad de un ingrediente (receta, menú, lista...). */

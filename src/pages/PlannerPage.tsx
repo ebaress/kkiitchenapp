@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, Card, PageHeader } from '../components/ui';
 import { RecipePicker } from '../features/meal-planner/RecipePicker';
-import { useRankedRecipes } from '../hooks/useKitchen';
+import { useRankedRecipes, useVisibleProducts } from '../hooks/useKitchen';
 import { consolidateMenu, entriesForDay, menuMissingRequirements } from '../services/mealPlanService';
 import { useAppStore } from '../store/useAppStore';
 import type { MealSlot } from '../types';
@@ -22,7 +22,8 @@ const mondayOf = (iso: string): string => {
 };
 
 export function PlannerPage() {
-  const { recipes, products, mealPlan, addMeal, removeMeal, addShoppingRequirements } = useAppStore();
+  const { recipes, mealPlan, addMeal, removeMeal, addShoppingRequirements } = useAppStore();
+  const products = useVisibleProducts();
   const ranked = useRankedRecipes();
   const [weekStart, setWeekStart] = useState(() => mondayOf(today()));
   const [picker, setPicker] = useState<{ date: string; slot: MealSlot } | null>(null);

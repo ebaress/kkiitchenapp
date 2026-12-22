@@ -23,6 +23,7 @@ export function RecipeForm({ recipe, onSave, onDelete, onClose }: { recipe?: Rec
     category: recipe?.category ?? ('comida' as RecipeCategory),
     instructions: (recipe?.instructions ?? []).join('\n'),
     tags: (recipe?.tags ?? []).join(', '),
+    hidden: recipe?.hidden ?? false,
   });
   const [ings, setIngs] = useState<(Omit<RecipeIngredient, 'quantity'> & { quantity: string })[]>(
     (recipe?.ingredients ?? []).map((i) => ({ ...i, quantity: String(i.quantity) })),
@@ -52,6 +53,8 @@ export function RecipeForm({ recipe, onSave, onDelete, onClose }: { recipe?: Rec
       ingredients: ings.map((i) => ({ ...i, name: i.name.trim(), quantity: Number(i.quantity.replace(',', '.')) })),
       instructions: f.instructions.split('\n').map((s) => s.trim()).filter(Boolean),
       tags: f.tags.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean),
+      base: recipe?.base,
+      hidden: f.hidden || undefined,
     };
     const errs = validateRecipe(candidate);
     setErrors(errs);
@@ -102,6 +105,10 @@ export function RecipeForm({ recipe, onSave, onDelete, onClose }: { recipe?: Rec
         <Field label="Instrucciones (un paso por línea)" className="col-span-2">{(a) => <Textarea {...a} rows={4} value={f.instructions} onChange={set('instructions')} />}</Field>
         <Field label="Etiquetas (separadas por comas)" className="col-span-2">{(a) => <Input {...a} value={f.tags} onChange={set('tags')} placeholder="vegetariano, rápido" />}</Field>
 
+        <label className="col-span-2 flex items-center gap-2 text-sm">
+          <input type="checkbox" className="h-5 w-5 accent-emerald-600" checked={f.hidden} onChange={(e) => setF({ ...f, hidden: e.target.checked })} />
+          Ocultar esta receta
+        </label>
         <div className="col-span-2 mt-2 flex gap-2">
           {onDelete && (
             <Button variant="danger" onClick={() => { if (window.confirm(`¿Eliminar "${recipe?.name}"?`)) { onDelete(); onClose(); } }}>Eliminar</Button>

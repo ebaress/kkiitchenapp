@@ -9,6 +9,8 @@
     "min_stock": 1,
     "max_stock": 5,
     "expiry_date": null,
-    "notes": null
+    "notes": null,
+    "is_base": false,
+    "hidden": false
   }
 ]

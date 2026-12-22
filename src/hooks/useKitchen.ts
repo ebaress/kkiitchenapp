@@ -1,11 +1,24 @@
 import { useMemo } from 'react';
 import { rankRecipes } from '../services/recipeService';
 import { daysToExpiry, getStockStatus, isExpiringSoon } from '../services/stockService';
+import { visibleOnly } from '../services/visibility';
 import { selectActiveList, useAppStore } from '../store/useAppStore';
 import { today } from '../utils/date';
 
+/** Productos y recetas que el usuario quiere ver (sin ocultos ni datos base desactivados). */
+export function useVisibleProducts() {
+  const { products, settings } = useAppStore();
+  return useMemo(() => visibleOnly(products, settings), [products, settings]);
+}
+export function useVisibleRecipes() {
+  const { recipes, settings } = useAppStore();
+  return useMemo(() => visibleOnly(recipes, settings), [recipes, settings]);
+}
+
 export function useRankedRecipes() {
-  const { recipes, products, settings } = useAppStore();
+  const settings = useAppStore((s) => s.settings);
+  const products = useVisibleProducts();
+  const recipes = useVisibleRecipes();
   return useMemo(
     () => rankRecipes(recipes, products, today(), settings.expiryWarningDays),
     [recipes, products, settings.expiryWarningDays],
@@ -13,7 +26,8 @@ export function useRankedRecipes() {
 }
 
 export function useDashboardStats() {
-  const { products, settings } = useAppStore();
+  const settings = useAppStore((s) => s.settings);
+  const products = useVisibleProducts();
   const activeList = useAppStore(selectActiveList);
   const ranked = useRankedRecipes();
   return useMemo(() => {
@@ -33,10 +47,10 @@ export function useDashboardStats() {
 }
 
 export const useCategories = () => {
-  const products = useAppStore((s) => s.products);
+  const products = useVisibleProducts();
   return useMemo(() => [...new Set(products.map((p) => p.category))].sort((a, b) => a.localeCompare(b, 'es')), [products]);
 };
 export const useLocations = () => {
-  const products = useAppStore((s) => s.products);
+  const products = useVisibleProducts();
   return useMemo(() => [...new Set(products.map((p) => p.location))].sort((a, b) => a.localeCompare(b, 'es')), [products]);
 };

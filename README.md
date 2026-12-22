@@ -41,3 +41,11 @@ Es un sitio estático (`dist/`):
 - **GitHub Pages** (repositorios públicos gratis): `BASE_PATH=/nombre-repo/ npm run build` y publicar `dist/` (p. ej. con la acción oficial `actions/deploy-pages`).
 - **Cloudflare Pages** / **Netlify** / **Vercel** (planes gratuitos, sin tarjeta): comando `npm run build`, directorio `dist`.
 - Para instalarla como PWA hace falta servirla por HTTPS (todos los anteriores lo hacen) o `localhost`.
+
+## Datos base
+
+Los productos y recetas de ejemplo están marcados como `is_base`. En **Configuración → Mostrar datos base** se ocultan todos de golpe, y cada elemento se puede ocultar individualmente con "Ocultar" en su formulario. Los ocultos no cuentan en listas de compra, sugerencias ni dashboard; "Mostrar ocultos" en Stock y Recetas los recupera.
+
+## Guardar sin ir a Configuración
+
+El botón **Guardar** de la barra superior pide el token en el momento la primera vez (se guarda solo en el dispositivo).

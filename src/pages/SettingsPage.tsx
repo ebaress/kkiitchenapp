@@ -39,6 +39,10 @@ export function SettingsPage() {
             <input type="checkbox" className="h-5 w-5 accent-emerald-600" checked={s.settings.autoUpdateStockOnPurchase} onChange={(e) => s.updateSettings({ autoUpdateStockOnPurchase: e.target.checked })} />
             Sumar al stock al marcar un producto como comprado
           </label>
+          <label className="flex items-center gap-3 text-sm">
+            <input type="checkbox" className="h-5 w-5 accent-emerald-600" checked={s.settings.showBaseData} onChange={(e) => s.updateSettings({ showBaseData: e.target.checked })} />
+            Mostrar datos base (productos y recetas de ejemplo incluidos en la app)
+          </label>
         </Card>
 
         <Card className="flex flex-col gap-3 p-4">

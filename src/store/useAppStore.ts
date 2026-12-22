@@ -1,8 +1,10 @@
 import { create } from 'zustand';
 import { IndexedDbRepository } from '../db/indexedDbRepository';
 import type { KitchenRepository } from '../db/repository';
+import { emptySettings } from '../db/defaults';
 import { isConfigured, loadConfig, loadFromPublished, saveToRepo } from '../services/githubSync';
 import { consumeRecipe } from '../services/recipeService';
+import { visibleOnly } from '../services/visibility';
 import { adjustQuantity } from '../services/stockService';
 import {
   addRequirement,
@@ -111,7 +113,7 @@ export const useAppStore = create<AppState>((set, get) => {
     recipes: [],
     shoppingLists: [],
     mealPlan: [],
-    settings: { expiryWarningDays: 3, autoUpdateStockOnPurchase: true },
+    settings: { ...emptySettings },
 
     async init() {
       try {
@@ -160,7 +162,7 @@ export const useAppStore = create<AppState>((set, get) => {
     },
 
     generateShoppingList() {
-      withActiveList((list) => regenerateList(list, get().products));
+      withActiveList((list) => regenerateList(list, visibleOnly(get().products, get().settings)));
     },
     addShoppingRequirements(reqs, source) {
       withActiveList((list) => ({

@@ -2,13 +2,15 @@ import { Clock, CookingPot, Pencil, Minus, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Badge, Button, Sheet } from '../../components/ui';
 import { checkRecipe, missingRequirements } from '../../services/recipeService';
+import { useVisibleProducts } from '../../hooks/useKitchen';
 import { useAppStore } from '../../store/useAppStore';
 import type { Recipe } from '../../types';
 import { AvailabilityPanel } from './AvailabilityPanel';
 import { RecipeThumb } from './RecipeCard';
 
 export function RecipeDetail({ recipe, onEdit, onClose }: { recipe: Recipe; onEdit(): void; onClose(): void }) {
-  const { products, addShoppingRequirements, cookRecipe } = useAppStore();
+  const { addShoppingRequirements, cookRecipe } = useAppStore();
+  const products = useVisibleProducts();
   const [servings, setServings] = useState(recipe.servings);
   const [notice, setNotice] = useState('');
   const availability = useMemo(() => checkRecipe(recipe, products, servings), [recipe, products, servings]);

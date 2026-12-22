@@ -6,5 +6,9 @@
   {
     "key": "expiryWarningDays",
     "value": 3
+  },
+  {
+    "key": "showBaseData",
+    "value": true
   }
 ]
