@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "si-7c4cd89d",
+    "list_id": "sl-64fcf5e1",
+    "position": 1,
+    "product_id": "prod-5194f2f5",
+    "name": "Leche",
+    "category": "Verduras",
+    "quantity": 5,
+    "unit": "ud",
+    "urgent": true,
+    "checked": false,
+    "source": "auto",
+    "stock_applied": false
+  }
+]

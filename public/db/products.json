@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "prod-5194f2f5",
+    "name": "Leche",
+    "category_id": "cat-verduras",
+    "location_id": "loc-despensa",
+    "quantity": 0,
+    "unit": "ud",
+    "min_stock": 1,
+    "max_stock": 5,
+    "expiry_date": null,
+    "notes": null
+  }
+]
